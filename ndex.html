@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>🔍 المحقق البيئي - ملفات مدينة النقاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --teal:#00d4aa;--blue:#0984e3;--dark:#0a1628;--dark2:#0d1f3c;
+  --card:#112240;--gold:#ffd700;--green:#00b894;--orange:#fd9644;
+  --purple:#a29bfe;--red:#e74c3c;--text:#e8f4fd;--sub:#8fa8c8;
+}
+body{font-family:'Tajawal',sans-serif;direction:rtl;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-thumb{background:var(--teal);border-radius:3px;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 10px var(--teal)}50%{box-shadow:0 0 35px var(--teal),0 0 70px var(--teal)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes twinkle{0%,100%{opacity:0.2}50%{opacity:1}}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(105vh) rotate(700deg);opacity:0}}
+@keyframes badgePop{0%{transform:scale(0);opacity:0}70%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes progressAnim{from{width:0}to{width:var(--w)}}
+.fadeUp{animation:fadeUp .5s ease forwards;}
+.float{animation:float 3s ease-in-out infinite;}
+.pulse{animation:pulse 2s ease-in-out infinite;}
+.glow{animation:glow 2s ease-in-out infinite;}
+.shake{animation:shake .4s ease;}
+.badgePop{animation:badgePop .6s cubic-bezier(.175,.885,.32,1.275) forwards;}
+.btn{display:inline-block;padding:13px 28px;border:none;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:17px;font-weight:700;cursor:pointer;transition:all .3s;text-align:center;}
+.btn:hover{transform:translateY(-3px);}
+.btnPrimary{background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;}
+.btnPrimary:hover{box-shadow:0 8px 28px rgba(0,212,170,.45);}
+.btnGold{background:linear-gradient(135deg,#f0c040,var(--gold));color:#1a1000;}
+.btnGold:hover{box-shadow:0 8px 28px rgba(255,215,0,.45);}
+.btnOpt{background:rgba(255,255,255,.06);border:1px solid rgba(0,212,170,.3);color:var(--text);font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;padding:12px 16px;border-radius:11px;cursor:pointer;transition:all .3s;width:100%;text-align:right;margin-bottom:9px;display:block;}
+.btnOpt:hover{background:rgba(0,212,170,.15);border-color:var(--teal);transform:translateX(-4px);}
+.btnOpt.wrong{background:rgba(231,76,60,.2);border-color:var(--red);animation:shake .4s ease;}
+.btnOpt.correct{background:rgba(0,212,170,.2);border-color:var(--teal);}
+.panel{background:var(--card);border:1px solid rgba(0,212,170,.2);border-radius:18px;padding:22px;margin-bottom:16px;}
+.panelH{font-size:19px;font-weight:800;color:var(--teal);margin-bottom:14px;}
+#hud{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(10,22,40,.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,212,170,.3);padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.hudName{font-weight:800;font-size:14px;color:var(--teal);}
+.hudProg{flex:1;min-width:100px;}
+.hudProgLabel{font-size:11px;color:var(--sub);margin-bottom:3px;}
+.progBar{height:7px;background:rgba(255,255,255,.1);border-radius:4px;overflow:hidden;}
+.progFill{height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;transition:width .8s ease;}
+.hudScore{font-weight:900;font-size:19px;color:var(--gold);}
+#evBag{position:fixed;bottom:18px;left:18px;z-index:150;background:linear-gradient(135deg,var(--dark2),var(--card));border:2px solid rgba(0,212,170,.4);border-radius:18px;padding:13px;min-width:175px;max-width:210px;box-shadow:0 8px 30px rgba(0,0,0,.45);}
+.evBagHead{display:flex;align-items:center;gap:8px;cursor:pointer;}
+.evBadge{background:var(--teal);color:#000;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin-right:auto;}
+.evList{margin-top:10px;max-height:175px;overflow-y:auto;}
+.evItem{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13px;}
+#notif{position:fixed;top:75px;right:16px;z-index:9999;background:linear-gradient(135deg,var(--card),var(--dark2));border:1px solid var(--teal);border-radius:15px;padding:14px 22px;font-size:15px;font-weight:700;box-shadow:0 8px 30px rgba(0,212,170,.3);max-width:290px;line-height:1.5;display:none;}
+.starsDot{position:fixed;background:#fff;border-radius:50%;pointer-events:none;}
+.confPiece{position:fixed;top:-10px;pointer-events:none;}
+.page{padding:78px 18px 110px;max-width:760px;margin:0 auto;}
+.center{text-align:center;}
+.caseLabel{font-size:11px;letter-spacing:3px;font-weight:700;margin-bottom:5px;}
+.caseTitle{font-size:clamp(17px,4vw,27px);font-weight:900;}
+.caseSub{color:var(--sub);font-size:14px;margin-top:6px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:480px){.grid2{grid-template-columns:1fr;}}
+.stars3{display:flex;justify-content:center;gap:8px;margin-top:10px;}
+.star{font-size:22px;transition:color .4s;}
+.star.on{color:var(--gold);}
+.star.off{color:rgba(255,255,255,.2);}
+.tagRow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.tag{border-radius:10px;padding:6px 13px;font-size:13px;font-weight:700;}
+/* MATCH GAME */
+.matchRow{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.matchLeft{background:rgba(9,132,227,.15);border:1px solid rgba(9,132,227,.4);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;flex:1;min-width:130px;}
+.matchRight{background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.3);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;flex:1;min-width:130px;cursor:pointer;transition:all .3s;}
+.matchRight:hover{background:rgba(0,212,170,.2);}
+.matchRight.selected{background:rgba(255,215,0,.2);border-color:var(--gold);}
+.matchRight.correct{background:rgba(0,212,170,.3);border-color:var(--teal);}
+.matchRight.wrong{background:rgba(231,76,60,.2);border-color:var(--red);animation:shake .4s ease;}
+/* SORT GAME */
+.sortItem{background:rgba(255,255,255,.06);border:1px solid rgba(0,212,170,.3);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:all .3s;margin:4px;}
+.sortItem:hover{background:rgba(0,212,170,.15);transform:translateY(-2px);}
+.sortItem.selected{background:rgba(255,215,0,.2);border-color:var(--gold);}
+.sortBin{border:2px dashed;border-radius:14px;padding:12px;min-height:70px;margin-bottom:10px;}
+.sortBin.over{transform:scale(1.02);}
+/* FILL BLANK */
+.fillInput{background:rgba(255,255,255,.08);border:1px solid rgba(0,212,170,.4);border-radius:8px;padding:8px 12px;font-family:'Tajawal',sans-serif;font-size:14px;color:#fff;width:100%;margin-top:6px;direction:rtl;}
+.fillInput:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,212,170,.2);}
+/* STEP PROGRESS */
+.stepBar{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.stepDot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;transition:all .3s;}
+.stepDot.done{background:var(--teal);color:#000;}
+.stepDot.active{background:var(--gold);color:#000;animation:pulse 1.5s ease-in-out infinite;}
+.stepDot.pending{background:rgba(255,255,255,.1);color:var(--sub);}
+/* SCENE */
+.sceneBox{border-radius:20px;overflow:hidden;position:relative;border:2px solid rgba(0,212,170,.2);margin-bottom:16px;}
+.sceneItem{position:absolute;font-size:28px;cursor:pointer;transform:translate(-50%,-50%);transition:all .3s;animation:float 3s ease-in-out infinite;}
+.sceneItem:hover{transform:translate(-50%,-50%) scale(1.2);}
+/* CONCEPT MAP */
+.conceptBox{border-radius:12px;padding:12px 16px;font-size:14px;font-weight:700;text-align:center;margin:4px;}
+.conceptArrow{text-align:center;font-size:20px;color:var(--teal);}
+/* TABLE */
+.myTable{width:100%;border-collapse:collapse;font-size:13px;}
+.myTable th{background:rgba(0,212,170,.15);padding:10px;border:1px solid rgba(0,212,170,.2);color:var(--teal);font-weight:800;}
+.myTable td{padding:9px;border:1px solid rgba(255,255,255,.07);vertical-align:top;}
+.myTable tr:hover td{background:rgba(255,255,255,.03);}
+/* CLUE FOUND BADGE */
+.clueBadge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.4);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--gold);margin:3px;}
+</style>
+</head>
+<body>
+
+<div id="hud" style="display:none">
+  <div style="display:flex;align-items:center;gap:7px"><span style="font-size:18px">🔍</span><span class="hudName" id="hudName">...</span></div>
+  <div class="hudProg">
+    <div class="hudProgLabel" id="hudProgLabel">القضية 1</div>
+    <div class="progBar"><div class="progFill" id="progFill" style="width:0%"></div></div>
+  </div>
+  <div style="display:flex;align-items:center;gap:5px"><span style="font-size:20px">⭐</span><span class="hudScore" id="hudScore">0</span><span style="color:var(--sub);font-size:13px">/200</span></div>
+  <div id="hudBadges" style="display:flex;gap:4px">
+    <span id="b0" style="font-size:18px;opacity:.2">🏅</span>
+    <span id="b1" style="font-size:18px;opacity:.2">🥇</span>
+    <span id="b2" style="font-size:18px;opacity:.2">🛡️</span>
+    <span id="b3" style="font-size:18px;opacity:.2">🌟</span>
+  </div>
+</div>
+
+<div id="evBag" style="display:none">
+  <div class="evBagHead" onclick="toggleBag()">
+    <span style="font-size:22px">🎒</span>
+    <span style="font-weight:700;font-size:13px;color:var(--teal)">حقيبة الأدلة</span>
+    <span class="evBadge" id="evCount">0</span>
+  </div>
+  <div class="evList" id="evList" style="display:none"></div>
+</div>
+
+<div id="notif"></div>
+<div id="app"></div>
+
+<script>
+const S={screen:'intro',name:'',score:0,completed:[],badges:[],evidence:[],currentCase:0,bagOpen:false,notifTimer:null};
+let audioCtx=null;
+function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function playSound(type){
+  try{const c=getCtx(),g=c.createGain();g.connect(c.destination);
+    if(type==='clue'){const o=c.createOscillator();o.connect(g);o.type='sine';g.gain.setValueAtTime(.3,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.6);o.frequency.setValueAtTime(523,c.currentTime);o.frequency.setValueAtTime(659,c.currentTime+.15);o.frequency.setValueAtTime(784,c.currentTime+.3);o.start();o.stop(c.currentTime+.6);}
+    else if(type==='success'){[523,659,784,1047].forEach((f,i)=>{const o=c.createOscillator(),g2=c.createGain();o.connect(g2);g2.connect(c.destination);o.type='sine';o.frequency.value=f;g2.gain.setValueAtTime(.25,c.currentTime+i*.12);g2.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.12+.4);o.start(c.currentTime+i*.12);o.stop(c.currentTime+i*.12+.4);});}
+    else if(type==='error'){const o=c.createOscillator();o.connect(g);o.type='sawtooth';g.gain.setValueAtTime(.2,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.3);o.frequency.setValueAtTime(150,c.currentTime);o.frequency.setValueAtTime(100,c.currentTime+.15);o.start();o.stop(c.currentTime+.3);}
+    else if(type==='victory'){[523,659,784,1047,1319].forEach((f,i)=>{const o=c.createOscillator(),g2=c.createGain();o.connect(g2);g2.connect(c.destination);o.type='triangle';o.frequency.value=f;g2.gain.setValueAtTime(.3,c.currentTime+i*.15);g2.gain.exponentialRampToValueAtTime(.001,c.currentTime+i*.15+.8);o.start(c.currentTime+i*.15);o.stop(c.currentTime+i*.15+.8);});}
+  }catch(e){}
+}
+function showNotif(msg,type='info',dur=2800){
+  const el=document.getElementById('notif');
+  const cols={success:'#00d4aa',error:'#e74c3c',info:'#0984e3',clue:'#ffd700'};
+  const icons={success:'✅',error:'❌',info:'ℹ️',clue:'🔍'};
+  el.innerHTML=`<span style="margin-left:8px">${icons[type]||'💡'}</span>${msg}`;
+  el.style.display='block';el.style.borderColor=cols[type]||cols.info;
+  if(S.notifTimer)clearTimeout(S.notifTimer);
+  S.notifTimer=setTimeout(()=>{el.style.display='none';},dur);
+}
+function makeStars(){for(let i=0;i<55;i++){const d=document.createElement('div');d.className='starsDot';const sz=Math.random()*2+1;d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${sz}px;height:${sz}px;opacity:${.2+Math.random()*.6};animation:twinkle ${2+Math.random()*3}s ${Math.random()*4}s ease-in-out infinite;z-index:0;`;document.body.appendChild(d);}}
+function launchConfetti(){const colors=['#ffd700','#00d4aa','#ff6b6b','#a29bfe','#fd9644','#00b894'];for(let i=0;i<80;i++){const d=document.createElement('div');d.className='confPiece';const sz=6+Math.random()*8,c=colors[Math.floor(Math.random()*colors.length)];d.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${c};border-radius:${Math.random()>.5?'50%':'2px'};z-index:9998;animation:confettiFall ${2+Math.random()*3}s ${Math.random()*2}s ease-in forwards;`;document.body.appendChild(d);setTimeout(()=>d.remove(),6000);}}
+function addEvidence(icon,name){if(S.evidence.find(e=>e.name===name))return;S.evidence.push({icon,name});document.getElementById('evCount').textContent=S.evidence.length;if(S.bagOpen)renderBagList();}
+function toggleBag(){S.bagOpen=!S.bagOpen;const el=document.getElementById('evList');el.style.display=S.bagOpen?'block':'none';if(S.bagOpen)renderBagList();}
+function renderBagList(){const el=document.getElementById('evList');if(!S.evidence.length){el.innerHTML='<div style="color:var(--sub);font-size:13px;text-align:center;padding:6px">لا توجد أدلة بعد</div>';return;}el.innerHTML=S.evidence.map(e=>`<div class="evItem"><span>${e.icon}</span><span>${e.name}</span></div>`).join('');}
+function updateHUD(){document.getElementById('hudName').textContent=S.name;document.getElementById('hudScore').textContent=S.score;const caseNames=['ملف الموارد','التلوث الكيميائي','درع الأرض','إنقاذ المدينة'];const idx=S.completed.length;document.getElementById('hudProgLabel').textContent=idx<4?`القضية ${idx+1}: ${caseNames[idx]}`:'اكتملت المهمة 🎉';document.getElementById('progFill').style.width=(idx/4*100)+'%';S.badges.forEach(b=>{const el=document.getElementById('b'+b);if(el){el.style.opacity='1';el.style.filter='drop-shadow(0 0 6px gold)';}});}
+function render(html){document.getElementById('app').innerHTML=html;}
+function goTo(screen){S.screen=screen;const hud=document.getElementById('hud'),bag=document.getElementById('evBag');if(screen==='intro'){hud.style.display='none';bag.style.display='none';renderIntro();}else if(screen==='map'){hud.style.display='flex';bag.style.display='block';updateHUD();renderMap();}else if(screen==='case1'){hud.style.display='flex';bag.style.display='block';updateHUD();renderCase1();}else if(screen==='case2'){hud.style.display='flex';bag.style.display='block';updateHUD();renderCase2();}else if(screen==='case3'){hud.style.display='flex';bag.style.display='block';updateHUD();renderCase3();}else if(screen==='case4'){hud.style.display='flex';bag.style.display='block';updateHUD();renderCase4();}else if(screen==='victory'){hud.style.display='none';bag.style.display='none';renderVictory();}}
+function caseComplete(pts,badgeName){S.score+=pts;S.completed.push(S.currentCase);S.badges.push(S.currentCase);updateHUD();launchConfetti();playSound('victory');showNotif(`🎉 القضية مغلقة! +${pts} نقطة • وسام: ${badgeName}`,'success',3500);if(S.currentCase===3)setTimeout(()=>goTo('victory'),2500);else setTimeout(()=>goTo('map'),2500);}
+
+/* =================== INTRO =================== */
+function renderIntro(){
+  render(`<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden">
+    <div style="position:absolute;bottom:0;left:0;right:0;height:30vh;overflow:hidden;opacity:.3;pointer-events:none">
+      ${Array.from({length:10},(_,i)=>{const h=70+Math.random()*100,w=32+Math.random()*42,c=['#00d4aa22','#0984e322','#6c5ce722'][i%3];return `<div style="position:absolute;bottom:0;left:${i*10.5}%;width:${w}px;height:${h}px;background:linear-gradient(to top,#0d1f3c,${c});border-radius:4px 4px 0 0;border:1px solid rgba(0,212,170,.15)"></div>`;}).join('')}
+    </div>
+    <div style="position:relative;z-index:2;text-align:center;max-width:520px;width:100%">
+      <div class="float" style="font-size:66px;margin-bottom:14px">🔍</div>
+      <div style="font-size:12px;letter-spacing:4px;color:var(--teal);margin-bottom:6px;font-weight:700">إدارة حماية البيئة</div>
+      <h1 style="font-size:clamp(22px,5vw,40px);font-weight:900;background:linear-gradient(135deg,#fff,var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:4px">المحقق البيئي</h1>
+      <h2 style="font-size:clamp(13px,3vw,20px);color:var(--gold);font-weight:700;margin-bottom:22px">ملفات مدينة النقاء</h2>
+      <div style="background:rgba(255,255,255,.05);border:1px solid rgba(0,212,170,.3);border-radius:14px;padding:18px;margin-bottom:20px;text-align:right">
+        <div style="color:var(--sub);font-size:14px;margin-bottom:6px">🌿 الفصل العاشر: موارد البيئة والتلوث وحمايتها</div>
+        <div style="color:var(--sub);font-size:14px;margin-bottom:6px">🔬 4 قضايا بيئية | مهام متعددة في كل قضية</div>
+        <div style="color:var(--sub);font-size:14px">🏅 200 نقطة · أوسمة شرف · شهادة إتمام</div>
+      </div>
+      <input id="nameInput" placeholder="أدخل اسمك هنا..." onkeydown="if(event.key==='Enter')startGame()"
+        style="width:100%;padding:15px 20px;font-size:18px;font-family:'Tajawal',sans-serif;background:rgba(255,255,255,.07);border:2px solid rgba(0,212,170,.4);border-radius:12px;color:#fff;margin-bottom:14px;text-align:center;direction:rtl"/>
+      <button class="btn btnPrimary glow" style="width:100%;font-size:19px" onclick="startGame()">🚀 بدء التحقيق</button>
+      <div style="color:var(--sub);font-size:12px;margin-top:12px">إعداد: أ. عمار العوض | علوم الصف الثاني متوسط</div>
+    </div>
+  </div>`);
+}
+function startGame(){const n=document.getElementById('nameInput')?.value?.trim();if(!n||n.length<2){showNotif('⚠️ الرجاء إدخال اسمك أولاً','error');return;}S.name=n;playSound('clue');document.getElementById('app').innerHTML=`<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px"><div class="fadeUp" style="text-align:center;max-width:520px;width:100%"><div style="font-size:50px;margin-bottom:14px;animation:float 2s ease-in-out infinite">📋</div><div style="background:linear-gradient(135deg,rgba(0,212,170,.1),rgba(9,132,227,.1));border:2px solid rgba(0,212,170,.5);border-radius:20px;padding:28px"><div style="color:var(--teal);font-weight:700;font-size:12px;margin-bottom:10px;letter-spacing:2px">◈ رسالة رسمية من إدارة التحقيقات البيئية ◈</div><p style="font-size:16px;line-height:1.9;color:var(--text)">أيها المحقق المتميز</p><p style="font-size:clamp(20px,5vw,28px);font-weight:900;color:var(--gold);margin:10px 0">${n}</p><p style="font-size:15px;line-height:1.9;color:var(--text)">أنت الآن في مهمة رسمية للتحقيق في كشف الجرائم البيئية الموكلة لك. مصير <span style="color:var(--teal);font-weight:700">مدينة النقاء</span> بين يديك.</p><div style="margin-top:14px;color:var(--sub);font-size:13px">جارٍ تحميل ملفات القضايا...</div><div class="progBar" style="margin-top:8px"><div id="loadBar" class="progFill" style="width:0%"></div></div></div></div></div>`;let p=0;const iv=setInterval(()=>{p+=3;const lb=document.getElementById('loadBar');if(lb)lb.style.width=p+'%';if(p>=100){clearInterval(iv);setTimeout(()=>goTo('map'),400);}},55);}
+
+/* =================== MAP =================== */
+function renderMap(){
+  const cases=[{id:0,icon:'⛏️',title:'القضية الأولى',sub:'ملف موارد البيئة',color:'#fd9644',badge:'🏅',tasks:'5 مهام'},{id:1,icon:'🌫️',title:'القضية الثانية',sub:'شفرة التلوث الكيميائي',color:'#a29bfe',badge:'🥇',tasks:'5 مهام'},{id:2,icon:'🌍',title:'القضية الثالثة',sub:'درع الأرض المخروق',color:'#00d4aa',badge:'🛡️',tasks:'5 مهام'},{id:3,icon:'♻️',title:'القضية الرابعة',sub:'عملية إنقاذ مدينة النقاء',color:'#ffd700',badge:'🌟',tasks:'5 مهام'}];
+  render(`<div style="min-height:100vh;padding:78px 18px 40px"><div style="max-width:680px;margin:0 auto">
+    <div class="center fadeUp" style="margin-bottom:26px"><div style="font-size:36px;margin-bottom:6px">🗺️</div><h2 style="font-size:clamp(18px,4vw,30px);font-weight:900;color:var(--teal)">خريطة القضايا</h2><div style="color:var(--sub);font-size:14px">اختر القضية للبدء في التحقيق</div></div>
+    <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(265px,1fr))">
+      ${cases.map((c,i)=>{const done=S.completed.includes(c.id),locked=c.id>0&&!S.completed.includes(c.id-1);return `<div class="fadeUp" style="background:${done?`linear-gradient(135deg,${c.color}22,${c.color}11)`:'linear-gradient(135deg,var(--card),var(--dark2))'};border:2px solid ${done?c.color:locked?'rgba(255,255,255,.08)':'rgba(0,212,170,.3)'};border-radius:20px;padding:22px;cursor:${locked?'not-allowed':'pointer'};opacity:${locked?.5:1};transition:all .3s;animation-delay:${i*.1}s" ${!locked?`onclick="selectCase(${c.id})"`:''}>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+          <div style="font-size:32px;background:${c.color}22;border-radius:12px;width:52px;height:52px;display:flex;align-items:center;justify-content:center">${locked?'🔒':c.icon}</div>
+          <div><div style="font-weight:800;font-size:15px;color:${done?c.color:'var(--text)'}">${c.title}</div><div style="color:var(--sub);font-size:13px">${c.sub}</div><div style="color:${c.color};font-size:11px;margin-top:3px">📋 ${c.tasks}</div></div>
+          ${done?`<div class="badgePop" style="margin-right:auto;font-size:24px">${c.badge}</div>`:''}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13px;padding:4px 12px;border-radius:20px;background:${done?'rgba(0,212,170,.2)':locked?'rgba(255,255,255,.05)':'rgba(9,132,227,.2)'};color:${done?'var(--teal)':locked?'var(--sub)':'#74b9ff'}">${done?'✅ مكتملة':locked?'🔒 مقفلة':'▶ ابدأ التحقيق'}</span>
+          <span style="color:var(--gold);font-weight:700">50 نقطة</span>
+        </div>
+      </div>`;}).join('')}
+    </div>
+    ${S.score>0?`<div class="fadeUp" style="text-align:center;margin-top:20px;background:linear-gradient(135deg,rgba(255,215,0,.1),rgba(255,215,0,.05));border:1px solid rgba(255,215,0,.3);border-radius:14px;padding:14px"><span style="color:var(--gold);font-weight:800;font-size:17px">مجموع النقاط: ${S.score} / 200</span></div>`:''}
+  </div></div>`);
+}
+function selectCase(id){S.currentCase=id;goTo('case'+(id+1));}
+
+/* =================== CASE 1: موارد البيئة (5 مهام) =================== */
+const C1={step:0,score:0,found:[],matchDone:false,sortDone:false,fillDone:false};
+function renderCase1(){C1.step=0;C1.score=0;C1.found=[];C1.matchDone=false;C1.sortDone=false;C1.fillDone=false;showC1Step();}
+
+function c1StepBar(){
+  const labels=['🔍 الأدلة','🗂️ التصنيف','🔗 المطابقة','✏️ الاستنتاج','💡 الوقود البديل'];
+  return `<div class="stepBar">${labels.map((l,i)=>`<div class="stepDot ${i<C1.step?'done':i===C1.step?'active':'pending'}" title="${l}">${i<C1.step?'✓':i+1}</div>`).join('')}<div style="flex:1;display:flex;align-items:center"><div class="progBar" style="flex:1"><div class="progFill" style="width:${(C1.step/5)*100}%"></div></div></div></div>`;
+}
+
+function showC1Step(){
+  if(C1.step===0) showC1Search();
+  else if(C1.step===1) showC1Sort();
+  else if(C1.step===2) showC1Match();
+  else if(C1.step===3) showC1Conclude();
+  else if(C1.step===4) showC1Energy();
+}
+
+// مهمة 1: جمع الأدلة في المشهد
+function showC1Search(){
+  const items=[{id:'oil',icon:'⛽',name:'حفارة النفط',x:15,y:30,ok:true,desc:'دليل استخراج النفط من باطن الأرض'},{id:'barrel',icon:'🛢️',name:'برميل الوقود',x:50,y:52,ok:true,desc:'وقود أحفوري قابل للنضوب'},{id:'soil',icon:'🟫',name:'التربة المتعرية',x:72,y:62,ok:true,desc:'تلف بيئي ناتج عن الحفر والاستخراج'},{id:'solar',icon:'☀️',name:'لوح شمسي',x:82,y:20,ok:false},{id:'wind',icon:'💨',name:'طاحونة هوائية',x:56,y:14,ok:false},{id:'tree',icon:'🌳',name:'أشجار',x:28,y:65,ok:false},{id:'factory',icon:'🏭',name:'مصنع دخان',x:40,y:25,ok:true,desc:'من مصادر التلوث وعيوب الوقود الأحفوري'}];
+  const correctN=C1.found.filter(id=>items.find(x=>x.id===id)?.ok).length;
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--orange)">◈ القضية الأولى ◈</div>
+    <div class="caseTitle">ملف موارد البيئة</div>
+    ${c1StepBar()}
+    <div class="panelH" style="font-size:16px">🔍 المهمة 1: اكشف الأدلة في منطقة الاستخراج</div>
+    <div style="color:var(--sub);font-size:14px">انقر على كل ما يرتبط بالموارد المستنزفة والوقود الأحفوري (4 أدلة)</div>
+    <div class="stars3">${[0,1,2,3].map(i=>`<span class="star ${i<correctN?'on':'off'}">${i<correctN?'★':'☆'}</span>`).join('')}</div>
+  </div>
+  <div class="sceneBox" style="background:linear-gradient(180deg,#1a3a2a,#2d5a30 40%,#8b6914 70%,#5d4010);height:280px">
+    <div style="position:absolute;top:8px;right:10px;background:rgba(0,0,0,.65);border-radius:10px;padding:4px 10px;font-size:12px;color:var(--teal)">🔍 انقر للتحقيق | ${correctN}/4 أدلة</div>
+    ${items.map(it=>`<div class="sceneItem" onclick="c1Click('${it.id}')" style="left:${it.x}%;top:${it.y}%;filter:${C1.found.includes(it.id)&&it.ok?'drop-shadow(0 0 10px #ffd700)':'none'}">${it.icon}${C1.found.includes(it.id)&&it.ok?`<div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-size:9px;font-weight:800;border-radius:8px;padding:2px 6px;white-space:nowrap">دليل ✓</div>`:''}</div>`).join('')}
+  </div>
+  <div class="panel center" style="color:var(--sub);font-size:14px">ابحث عن 4 أدلة مرتبطة بالموارد المستنزفة والوقود الأحفوري</div>
+  </div>`);
+}
+window.c1Click=function(id){
+  const items=[{id:'oil',icon:'⛽',name:'حفارة النفط',ok:true,desc:'دليل استخراج النفط'},{id:'barrel',icon:'🛢️',name:'برميل الوقود',ok:true,desc:'وقود أحفوري'},{id:'soil',icon:'🟫',name:'التربة المتعرية',ok:true,desc:'تدمير بيئي'},{id:'solar',icon:'☀️',ok:false},{id:'wind',icon:'💨',ok:false},{id:'tree',icon:'🌳',ok:false},{id:'factory',icon:'🏭',name:'مصنع ملوث',ok:true,desc:'من عيوب الوقود الأحفوري'}];
+  if(C1.found.includes(id))return;
+  const item=items.find(x=>x.id===id);
+  if(item.ok){playSound('clue');C1.found.push(id);addEvidence(item.icon,item.name);showNotif(`🔍 ${item.desc}`,'clue');C1.score+=8;if(C1.found.filter(x=>items.find(y=>y.id===x)?.ok).length===4){setTimeout(()=>{C1.step=1;showC1Step();},700);}else showC1Search();}
+  else{playSound('error');showNotif('❌ هذا ليس دليلاً على المورد المستنزف','error');}
+};
+
+// مهمة 2: تصنيف الموارد
+const C1sort={done:[]};
+function showC1Sort(){
+  C1sort.done=[];
+  const items=[{id:'r1',label:'النفط',type:'nonrenew'},{id:'r2',label:'الفحم الحجري',type:'nonrenew'},{id:'r3',label:'الغاز الطبيعي',type:'nonrenew'},{id:'r4',label:'طاقة الرياح',type:'renew'},{id:'r5',label:'طاقة الشمس',type:'renew'},{id:'r6',label:'طاقة المياه',type:'renew'}];
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--orange)">◈ القضية الأولى ◈</div>
+    <div class="caseTitle">ملف موارد البيئة</div>
+    ${c1StepBar()}
+    <div class="panelH" style="font-size:16px">🗂️ المهمة 2: صنّف الموارد الطبيعية</div>
+  </div>
+  <div class="panel">
+    <p style="color:var(--sub);font-size:14px;margin-bottom:16px">انقر على كل مورد ثم اضغط على الصندوق المناسب: متجدد أم غير متجدد؟</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="sortItems">
+      ${items.map(it=>`<div class="sortItem" id="si_${it.id}" onclick="c1SortSelect('${it.id}','${it.type}')">${it.label}</div>`).join('')}
+    </div>
+    <div class="grid2">
+      <div class="sortBin" id="binRenew" style="border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.04)" onclick="c1SortDrop('renew')">
+        <div style="color:var(--text);font-weight:800;font-size:13px;margin-bottom:8px">🔄 موارد متجددة</div>
+        <div id="binRenewItems" style="display:flex;gap:5px;flex-wrap:wrap"><span style="color:rgba(255,255,255,.2);font-size:12px">انقر هنا</span></div>
+      </div>
+      <div class="sortBin" id="binNon" style="border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.04)" onclick="c1SortDrop('nonrenew')">
+        <div style="color:var(--text);font-weight:800;font-size:13px;margin-bottom:8px">⛔ موارد غير متجددة</div>
+        <div id="binNonItems" style="display:flex;gap:5px;flex-wrap:wrap"><span style="color:rgba(255,255,255,.2);font-size:12px">انقر هنا</span></div>
+      </div>
+    </div>
+    <div class="center" style="margin-top:10px;color:var(--sub);font-size:12px" id="sortProgress">${C1sort.done.length}/6 موارد تم تصنيفها</div>
+  </div></div>`);
+}
+let c1SortSelected=null;
+window.c1SortSelect=function(id,type){c1SortSelected={id,type};document.querySelectorAll('.sortItem').forEach(el=>el.classList.remove('selected'));const el=document.getElementById('si_'+id);if(el){el.classList.add('selected');}showNotif(`اخترت: ${el?.textContent} — الآن اضغط على الصندوق المناسب`,'info');};
+window.c1SortDrop=function(bin){
+  if(!c1SortSelected)return;
+  const {id,type}=c1SortSelected;
+  if(C1sort.done.find(d=>d.id===id))return;
+  const items=[{id:'r1',label:'النفط',type:'nonrenew'},{id:'r2',label:'الفحم الحجري',type:'nonrenew'},{id:'r3',label:'الغاز الطبيعي',type:'nonrenew'},{id:'r4',label:'طاقة الرياح',type:'renew'},{id:'r5',label:'طاقة الشمس',type:'renew'},{id:'r6',label:'طاقة المياه',type:'renew'}];
+  const item=items.find(x=>x.id===id);
+  if(bin===type){
+    playSound('clue');C1sort.done.push({id,type,label:item.label});C1.score+=5;c1SortSelected=null;
+    const binId=bin==='renew'?'binRenewItems':'binNonItems';
+    const el=document.getElementById(binId);
+    if(el){const sp=document.createElement('span');sp.className='tag';sp.style.background='rgba(255,255,255,0.12)';sp.style.border='1px solid rgba(255,255,255,0.3)';sp.textContent=item.label;el.innerHTML='';[...el.children].filter(x=>x.tagName==='SPAN').forEach(x=>el.appendChild(x));el.appendChild(sp);}
+    const siEl=document.getElementById('si_'+id);if(siEl)siEl.style.opacity='0.3';
+    addEvidence(bin==='renew'?'🔄':'⛔',item.label+' ('+(bin==='renew'?'متجدد':'غير متجدد')+')');
+    const prog=document.getElementById('sortProgress');if(prog)prog.textContent=`${C1sort.done.length}/6 موارد تم تصنيفها`;
+    if(C1sort.done.length===6){setTimeout(()=>{C1.step=2;showC1Step();},800);}
+  }else{playSound('error');showNotif('❌ هذا المورد في الصندوق الخطأ!','error');}
+};
+
+// مهمة 3: مطابقة المصطلحات
+const C1match={selected:null,done:[]};
+function showC1Match(){
+  C1match.selected=null;C1match.done=[];
+  const pairs=[{q:'موارد طبيعية',a:'عناصر البيئة المفيدة الضرورية لبقاء المخلوقات'},{q:'مورد متجدد',a:'يُعاد تدويره أو يتجدد باستمرار في الطبيعة'},{q:'مورد غير متجدد',a:'يُستهلك بسرعة أكبر من سرعة تعويضه'},{q:'الوقود الأحفوري',a:'أصله مخلفات مخلوقات حية تعرضت للضغط والحرارة'}];
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--orange)">◈ القضية الأولى ◈</div>
+    <div class="caseTitle">ملف موارد البيئة</div>
+    ${c1StepBar()}
+    <div class="panelH" style="font-size:16px">🔗 المهمة 3: طابق المصطلح بتعريفه</div>
+  </div>
+  <div class="panel">
+    <p style="color:var(--sub);font-size:14px;margin-bottom:16px">انقر على مصطلح ثم انقر على تعريفه الصحيح</p>
+    <div id="matchArea">
+    ${pairs.map((p,i)=>`
+      <div class="matchRow">
+        <div class="matchLeft" id="mq${i}" onclick="c1MatchQ(${i},'${p.a.replace(/'/g,"\\'")}',this)">${p.q}</div>
+        <div style="font-size:20px;color:var(--teal)">←</div>
+        <div class="matchRight" id="ma${i}" onclick="c1MatchA(${i},'${p.a.replace(/'/g,"\\'")}',this)">${p.a}</div>
+      </div>`).join('')}
+    </div>
+    <div class="center" style="margin-top:10px;color:var(--sub);font-size:12px" id="matchProg">انقر على المصطلح أولاً</div>
+  </div></div>`);
+  // Shuffle answers display
+  const answers=pairs.map((p,i)=>({idx:i,a:p.a})).sort(()=>Math.random()-.5);
+  const area=document.getElementById('matchArea');
+  if(!area)return;
+  pairs.forEach((_,i)=>{const el=document.getElementById('ma'+i);if(el){el.textContent=answers[i]?.a||'';el.dataset.correct=answers[i]?.idx;}});
+}
+let c1MatchQSelected=null;
+window.c1MatchQ=function(i,correctA,el){
+  c1MatchQSelected={i,correctA};
+  document.querySelectorAll('.matchLeft').forEach(x=>x.style.background='rgba(9,132,227,.15)');
+  el.style.background='rgba(255,215,0,.2)';el.style.borderColor='var(--gold)';
+  showNotif('الآن انقر على التعريف الصحيح','info');
+};
+window.c1MatchA=function(i,ansA,el){
+  if(!c1MatchQSelected)return;
+  const {correctA,i:qi}=c1MatchQSelected;
+  if(el.textContent===correctA||ansA===correctA){
+    playSound('clue');C1.score+=6;
+    el.classList.add('correct');el.style.pointerEvents='none';
+    const qEl=document.getElementById('mq'+qi);if(qEl){qEl.style.background='rgba(0,212,170,.2)';qEl.style.borderColor='var(--teal)';}
+    C1match.done.push(qi);addEvidence('🔗',`${qEl?.textContent}: تم مطابقته`);
+    const prog=document.getElementById('matchProg');if(prog)prog.textContent=`${C1match.done.length}/4 مطابقات صحيحة`;
+    c1MatchQSelected=null;
+    if(C1match.done.length===4){setTimeout(()=>{C1.step=3;showC1Step();},800);}
+  }else{playSound('error');el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),500);showNotif('❌ هذا ليس التعريف الصحيح، حاول مرة أخرى','error');}
+};
+
+// مهمة 4: استنتاج التحقيق (أسئلة)
+function showC1Conclude(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--orange)">◈ القضية الأولى ◈</div>
+    <div class="caseTitle">ملف موارد البيئة</div>
+    ${c1StepBar()}
+    <div class="panelH" style="font-size:16px">✏️ المهمة 4: استنتاج التحقيق</div>
+  </div>
+  <div class="panel">
+    <div style="background:rgba(253,150,68,.1);border:1px solid rgba(253,150,68,.4);border-radius:14px;padding:16px;margin-bottom:18px">
+      <div style="font-weight:800;color:var(--orange);margin-bottom:8px">📋 الأدلة المجموعة</div>
+      <div class="tagRow">${S.evidence.slice(-6).map(e=>`<span class="clueBadge">${e.icon} ${e.name}</span>`).join('')}</div>
+    </div>
+    <div style="margin-bottom:18px">
+      <div style="font-weight:700;margin-bottom:10px;font-size:15px">س1: لماذا يُعتبر النفط من الموارد غير المتجددة؟</div>
+      <button class="btnOpt" onclick="c1Q1('a')">أ) لأنه يتجدد بسرعة كبيرة في الطبيعة</button>
+      <button class="btnOpt" onclick="c1Q1('b')">ب) لأنه يُستهلك بسرعة أكبر من سرعة تعويضه وتكوينه يستغرق ملايين السنين</button>
+      <button class="btnOpt" onclick="c1Q1('c')">ج) لأنه مصدر طاقة متجدد نظيف</button>
+      <button class="btnOpt" onclick="c1Q1('d')">د) لأن احتراقه لا يسبب أي تلوث</button>
+    </div>
+  </div></div>`);
+}
+window.c1Q1=function(v){
+  if(v==='b'){playSound('success');C1.score+=8;addEvidence('💡','النفط: مورد غير متجدد لملايين السنين');showNotif('✅ إجابة صحيحة!','success');setTimeout(()=>{C1.step=4;showC1Step();},1000);}
+  else{playSound('error');showNotif('❌ فكّر: ما الفرق بين المتجدد وغير المتجدد؟','error');}
+};
+
+// مهمة 5: الوقود البديل (اختيار متعدد)
+function showC1Energy(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--orange)">◈ القضية الأولى ◈</div>
+    <div class="caseTitle">ملف موارد البيئة</div>
+    ${c1StepBar()}
+    <div class="panelH" style="font-size:16px">💡 المهمة 5: بدائل الوقود الأحفوري</div>
+  </div>
+  <div class="panel">
+    <p style="color:var(--sub);font-size:14px;margin-bottom:18px">من أوراق عمل الدرس الأول — اختر جميع بدائل الوقود الأحفوري الصحيحة:</p>
+    <div id="energyChoices" style="display:grid;gap:8px;grid-template-columns:1fr 1fr">
+      ${[{v:'solar',l:'☀️ طاقة الشمس',ok:true},{v:'wind',l:'💨 طاقة الرياح',ok:true},{v:'water',l:'💧 طاقة المياه',ok:true},{v:'nuclear',l:'⚛️ الطاقة النووية',ok:true},{v:'geo',l:'🌋 الطاقة الحرارية الجوفية',ok:true},{v:'coal',l:'🪨 الفحم الحجري',ok:false},{v:'oil2',l:'🛢️ النفط الخام',ok:false},{v:'smog',l:'🌫️ الضباب الدخاني',ok:false}].map(opt=>`<button class="btnOpt" id="ec_${opt.v}" onclick="c1EnergyClick('${opt.v}',${opt.ok},this)" style="margin:0">${opt.l}</button>`).join('')}
+    </div>
+    <div class="center" style="margin-top:14px"><button class="btn btnPrimary" onclick="c1EnergySubmit()" style="font-size:15px">✅ تأكيد الإجابات</button></div>
+    <div style="margin-top:10px;color:var(--sub);font-size:12px;text-align:center" id="energyHint">اختر 5 بدائل صحيحة ثم اضغط تأكيد</div>
+  </div></div>`);
+}
+const c1EnergySelected={};
+window.c1EnergyClick=function(v,ok,el){
+  if(c1EnergySelected[v]){delete c1EnergySelected[v];el.style.background='rgba(255,255,255,.06)';el.style.borderColor='rgba(0,212,170,.3)';}
+  else{c1EnergySelected[v]={ok};el.style.background='rgba(255,215,0,.15)';el.style.borderColor='var(--gold)';}
+  const hint=document.getElementById('energyHint');if(hint)hint.textContent=`تم اختيار ${Object.keys(c1EnergySelected).length} عناصر`;
+};
+window.c1EnergySubmit=function(){
+  const selected=Object.entries(c1EnergySelected);
+  if(selected.length<3){showNotif('⚠️ اختر على الأقل 3 بدائل','error');return;}
+  const wrongPicks=selected.filter(([,v])=>!v.ok);
+  const correctPicks=selected.filter(([,v])=>v.ok);
+  if(wrongPicks.length>0){
+    playSound('error');
+    wrongPicks.forEach(([k])=>{const el=document.getElementById('ec_'+k);if(el){el.style.background='rgba(231,76,60,.2)';el.style.borderColor='var(--red)';}});
+    showNotif(`❌ ${wrongPicks.length} اختيار خاطئ — هذه ليست بدائل نظيفة`,'error');
+    return;
+  }
+  playSound('success');C1.score+=8;
+  correctPicks.forEach(([k])=>{const el=document.getElementById('ec_'+k);if(el){el.style.background='rgba(0,212,170,.2)';el.style.borderColor='var(--teal)';}});
+  addEvidence('⚡','5 بدائل للوقود الأحفوري');
+  showNotif('✅ ممتاز! الطاقة الشمسية والرياح والمياه والنووية والجوفية كلها بدائل','success');
+  setTimeout(()=>{
+    render(`<div class="page center fadeUp"><div style="font-size:60px;margin:30px 0">🏅</div><div style="font-size:22px;font-weight:900;color:var(--gold);margin-bottom:8px">محقق الموارد البيئية</div><div class="stars3">${[1,2,3].map(()=>'<span class="star on">★</span>').join('')}</div><div style="margin:16px 0;color:var(--sub);font-size:15px">أتممت جميع مهام القضية الأولى بنجاح! +50 نقطة 🎉</div></div>`);
+    caseComplete(50,'محقق الموارد البيئية');
+  },1400);
+};
+
+/* =================== CASE 2: التلوث الكيميائي (5 مهام) =================== */
+const C2={step:0,score:0};
+function renderCase2(){C2.step=0;C2.score=0;showC2Step();}
+function c2StepBar(){const labels=['🔬 مختبر pH','🌫️ الضباب','🌧️ المطر الحمضي','📊 المصطلحات','🏭 الأسباب'];return `<div class="stepBar">${labels.map((l,i)=>`<div class="stepDot ${i<C2.step?'done':i===C2.step?'active':'pending'}" title="${l}">${i<C2.step?'✓':i+1}</div>`).join('')}<div style="flex:1;display:flex;align-items:center"><div class="progBar" style="flex:1"><div class="progFill" style="width:${(C2.step/5)*100}%"></div></div></div></div>`;}
+function showC2Step(){if(C2.step===0)showC2Ph();else if(C2.step===1)showC2Smog();else if(C2.step===2)showC2AcidRain();else if(C2.step===3)showC2Terms();else if(C2.step===4)showC2Causes();}
+
+// مهمة 1: تحليل pH
+function showC2Ph(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--purple)">◈ القضية الثانية ◈</div>
+    <div class="caseTitle">شفرة التلوث الكيميائي</div>
+    ${c2StepBar()}
+    <div class="panelH" style="font-size:16px">🔬 المهمة 1: تحليل عينات مياه الأمطار</div>
+  </div>
+  <div class="panel">
+    <p style="color:var(--sub);font-size:14px;margin-bottom:20px">من ورقة العمل 21 — انقر على عينة المطر الحمضي (pH أقل من 7)</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:18px">
+      ${[{v:3,l:'عينة أ',c:'#e74c3c'},{v:7,l:'عينة ب',c:'#2ecc71'},{v:9,l:'عينة ج',c:'#3498db'},{v:5,l:'عينة د',c:'#f39c12'}].map(s=>`
+      <div onclick="c2PhClick(${s.v})" style="cursor:pointer;background:${s.c}22;border:2px solid ${s.c};border-radius:16px;padding:18px;text-align:center;min-width:100px;transition:all .3s">
+        <div style="font-size:34px;margin-bottom:7px">🧫</div>
+        <div style="font-weight:800;font-size:18px;color:${s.c}">pH = ${s.v}</div>
+        <div style="color:var(--sub);font-size:13px;margin-top:5px">${s.l}</div>
+        <div style="margin-top:6px;font-size:11px;color:var(--sub)">${s.v<7?'حمضي':s.v===7?'محايد':'قاعدي'}</div>
+      </div>`).join('')}
+    </div>
+    <div style="background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.25);border-radius:12px;padding:14px;font-size:13px;color:var(--sub)">
+      💡 مقياس pH: أقل من 7 = حمضي | 7 = محايد | أكبر من 7 = قاعدي<br/>
+      🔬 المطر الحمضي: درجة حموضته <strong style="color:var(--red)">أقل من 7</strong>
+    </div>
+    <div style="margin-top:14px;font-weight:700;font-size:14px;margin-bottom:10px">س: أي العينتين تُعدّ مطراً حمضياً؟</div>
+    <button class="btnOpt" onclick="c2PhClick(3)">أ) عينة أ (pH=3) وعينة د (pH=5)</button>
+    <button class="btnOpt" onclick="c2PhClickWrong()">ب) عينة ب (pH=7) فقط</button>
+    <button class="btnOpt" onclick="c2PhClickWrong()">ج) عينة ج (pH=9) فقط</button>
+  </div></div>`);
+}
+window.c2PhClick=function(v){if(v===3){playSound('clue');addEvidence('🧪','مطر حمضي (pH أقل من 7)');showNotif('✅ صح! pH=3 و pH=5 كلاهما حمضي — دليل مهم!','success');C2.score+=10;setTimeout(()=>{C2.step=1;showC2Step();},1200);}else{playSound('error');showNotif('❌ فكّر: ما القيمة الأقل من 7؟','error');}};
+window.c2PhClickWrong=function(){playSound('error');showNotif('❌ راجع مقياس pH: الأقل من 7 هو الحمضي','error');};
+
+// مهمة 2: الضباب الدخاني
+const C2smog={selected:[]};
+function showC2Smog(){
+  C2smog.selected=[];
+  const options=[{id:'sun',label:'ضوء الشمس ☀️',ok:true},{id:'fuel',label:'احتراق الوقود 🔥',ok:true},{id:'poll',label:'ملوثات الهواء 🏭',ok:true},{id:'rain',label:'مياه الأمطار 🌧️',ok:false},{id:'oxygen',label:'الأكسجين النقي 💨',ok:false},{id:'smogDark',label:'الضباب الكثيف 🌫️',ok:true}];
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--purple)">◈ القضية الثانية ◈</div>
+    <div class="caseTitle">شفرة التلوث الكيميائي</div>
+    ${c2StepBar()}
+    <div class="panelH" style="font-size:16px">🌫️ المهمة 2: مكوّنات الضباب الدخاني</div>
+  </div>
+  <div class="panel">
+    <div style="background:rgba(162,155,254,.1);border:1px solid rgba(162,155,254,.3);border-radius:12px;padding:14px;margin-bottom:16px">
+      <div style="font-weight:800;color:var(--purple);margin-bottom:6px">📖 معلومة تحقيق</div>
+      <div style="font-size:13px;color:var(--sub)">يتكون الضباب الدخاني من تفاعل <strong style="color:#fff">ضوء الشمس</strong> مع <strong style="color:#fff">الملوثات الناتجة عن احتراق الوقود</strong></div>
+    </div>
+    <p style="color:var(--sub);font-size:14px;margin-bottom:14px">اختر <strong>جميع</strong> مكوّنات/أسباب الضباب الدخاني (4 عناصر):</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      ${options.map(o=>`<div class="sortItem" id="smog_${o.id}" onclick="c2SmogSelect('${o.id}',${o.ok},this)">${o.label}</div>`).join('')}
+    </div>
+    <button class="btn btnPrimary" style="width:100%;font-size:15px" onclick="c2SmogSubmit()">✅ تأكيد الاختيار</button>
+    <div style="margin-top:8px;color:var(--sub);font-size:12px;text-align:center" id="smogHint">اختر العناصر ثم اضغط تأكيد</div>
+  </div></div>`);
+}
+const c2SmogSel={};
+window.c2SmogSelect=function(id,ok,el){
+  if(c2SmogSel[id]){delete c2SmogSel[id];el.style.background='rgba(255,255,255,.06)';el.style.borderColor='rgba(0,212,170,.3)';}
+  else{c2SmogSel[id]={ok};el.style.background='rgba(162,155,254,.2)';el.style.borderColor='var(--purple)';}
+  const h=document.getElementById('smogHint');if(h)h.textContent=`تم اختيار ${Object.keys(c2SmogSel).length} عناصر`;
+};
+window.c2SmogSubmit=function(){
+  const sel=Object.entries(c2SmogSel);if(sel.length<2){showNotif('⚠️ اختر على الأقل عنصرين','error');return;}
+  const wrong=sel.filter(([,v])=>!v.ok);
+  if(wrong.length>0){playSound('error');wrong.forEach(([k])=>{const el=document.getElementById('smog_'+k);if(el){el.style.background='rgba(231,76,60,.2)';el.style.borderColor='var(--red)';}});showNotif('❌ بعض اختياراتك خاطئة','error');return;}
+  const correct=sel.filter(([,v])=>v.ok);
+  if(correct.length<4){showNotif(`✅ صح! ابحث عن ${4-correct.length} مكوّنات أخرى`,'info');return;}
+  playSound('success');C2.score+=10;addEvidence('🌫️','مكوّنات الضباب الدخاني');showNotif('✅ ممتاز! عرفت جميع مكوّنات الضباب الدخاني','success');setTimeout(()=>{C2.step=2;showC2Step();},1000);
+};
+
+// مهمة 3: المطر الحمضي
+function showC2AcidRain(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--purple)">◈ القضية الثانية ◈</div>
+    <div class="caseTitle">شفرة التلوث الكيميائي</div>
+    ${c2StepBar()}
+    <div class="panelH" style="font-size:16px">🌧️ المهمة 3: قضية المطر الحمضي</div>
+  </div>
+  <div class="panel">
+    <div style="margin-bottom:16px">
+      <div style="font-weight:700;margin-bottom:10px">س1: ما تعريف المطر الحمضي؟</div>
+      <button class="btnOpt" onclick="c2AR1('wrong')">أ) مطر عادي يسقط في المناطق الباردة</button>
+      <button class="btnOpt" onclick="c2AR1('correct')">ب) أحماض قوية ناتجة عن تفاعل ملوثات الهواء مع الماء الموجود في الغلاف الجوي</button>
+      <button class="btnOpt" onclick="c2AR1('wrong')">ج) مطر يحتوي على ملح البحر</button>
+    </div>
+  </div></div>`);
+}
+window.c2AR1=function(v){
+  if(v==='correct'){playSound('success');C2.score+=8;addEvidence('🌧️','تعريف المطر الحمضي');showNotif('✅ صحيح! المطر الحمضي أحماض من تفاعل الملوثات مع الماء','success');
+    setTimeout(()=>{
+      render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px"><div class="caseLabel" style="color:var(--purple)">◈ القضية الثانية ◈</div><div class="caseTitle">شفرة التلوث الكيميائي</div>${c2StepBar()}<div class="panelH" style="font-size:16px">🌧️ المهمة 3: تأثيرات المطر الحمضي</div></div>
+      <div class="panel">
+        <p style="color:var(--sub);font-size:14px;margin-bottom:16px">اختر جميع تأثيرات المطر الحمضي على البيئة:</p>
+        <div style="display:grid;gap:8px">
+          ${[{v:'correct',l:'✅ يتلف المباني والتماثيل والجسور'},{v:'correct',l:'✅ يضر بالحياة النباتية والغابات'},{v:'correct',l:'✅ يحمض المسطحات المائية ويقتل الأسماك'},{v:'wrong',l:'❌ يُنقي الهواء من الملوثات'},{v:'wrong',l:'❌ يزيد خصوبة التربة الزراعية'}].map((o,i)=>`<button class="btnOpt" onclick="c2AREffect('${o.v}',this)">${o.l}</button>`).join('')}
+        </div>
+        <div class="center" style="margin-top:14px"><button class="btn btnPrimary" style="font-size:15px" onclick="c2ARDone()">المتابعة ←</button></div>
+      </div></div>`);
+    },1000);
+  }else{playSound('error');showNotif('❌ راجع ورقة العمل 21: المطر الحمضي هو أحماض من الملوثات','error');}
+};
+window.c2AREffect=function(v,el){if(v==='correct'){playSound('clue');el.style.background='rgba(0,212,170,.2)';el.style.borderColor='var(--teal)';el.disabled=true;}else{playSound('error');el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),500);}};
+window.c2ARDone=function(){C2.step=3;showC2Step();};
+
+// مهمة 4: المصطلحات العلمية
+function showC2Terms(){
+  const terms=[{term:'الاحتباس الحراري',def:'ارتفاع درجة حرارة سطح الأرض بسبب زيادة تركيز الغازات المسببة للاحتباس',choices:['تنقية الهواء','ارتفاع درجة حرارة الأرض بسبب الغازات الدفيئة','انخفاض درجة حرارة القطبين'],correct:1},{term:'الغازات الدفيئة',def:'الغازات التي تحجز الحرارة، من أهمها غاز CO₂',choices:['غازات تبرّد الغلاف الجوي','غازات تحجز الحرارة في الغلاف الجوي','غازات تنتج عن الأنهار'],correct:1}];
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--purple)">◈ القضية الثانية ◈</div>
+    <div class="caseTitle">شفرة التلوث الكيميائي</div>
+    ${c2StepBar()}
+    <div class="panelH" style="font-size:16px">📊 المهمة 4: المصطلحات العلمية</div>
+  </div>
+  ${terms.map((t,idx)=>`
+  <div class="panel" id="termPanel${idx}">
+    <div style="background:rgba(162,155,254,.1);border:1px solid rgba(162,155,254,.3);border-radius:12px;padding:12px;margin-bottom:14px">
+      <div style="font-weight:800;color:var(--purple);font-size:16px">${t.term}</div>
+    </div>
+    <div style="font-weight:700;margin-bottom:10px;font-size:14px">اختر التعريف الصحيح:</div>
+    ${t.choices.map((c,i)=>`<button class="btnOpt" onclick="c2TermCheck(${idx},${i},${t.correct})">${['أ','ب','ج'][i]}) ${c}</button>`).join('')}
+  </div>`).join('')}
+  <div class="center"><button class="btn btnPrimary" style="font-size:15px" onclick="c2TermsDone()">المتابعة ←</button></div>
+  </div>`);
+}
+window.c2TermCheck=function(panelIdx,chosen,correct){
+  if(chosen===correct){playSound('clue');C2.score+=5;const btns=document.querySelectorAll(`#termPanel${panelIdx} .btnOpt`);btns.forEach((b,i)=>{if(i===correct)b.style.background='rgba(0,212,170,.2)';});showNotif('✅ تعريف صحيح!','success');}
+  else{playSound('error');const btns=document.querySelectorAll(`#termPanel${panelIdx} .btnOpt`);if(btns[chosen]){btns[chosen].classList.add('wrong');setTimeout(()=>btns[chosen].classList.remove('wrong'),500);}showNotif('❌ ليس هذا التعريف الصحيح','error');}
+};
+window.c2TermsDone=function(){C2.step=4;showC2Step();};
+
+// مهمة 5: أسباب التلوث
+function showC2Causes(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--purple)">◈ القضية الثانية ◈</div>
+    <div class="caseTitle">شفرة التلوث الكيميائي</div>
+    ${c2StepBar()}
+    <div class="panelH" style="font-size:16px">🏭 المهمة 5: تقرير التحقيق النهائي</div>
+  </div>
+  <div class="panel">
+    <div style="background:rgba(162,155,254,.1);border:1px solid rgba(162,155,254,.3);border-radius:12px;padding:14px;margin-bottom:16px">
+      <div style="font-weight:800;color:var(--purple);margin-bottom:8px">📋 الأدلة المجموعة</div>
+      <div class="tagRow">${S.evidence.slice(-5).map(e=>`<span class="clueBadge">${e.icon} ${e.name}</span>`).join('')}</div>
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-weight:700;margin-bottom:10px">س: ما الاستنتاج النهائي لقضية التلوث الكيميائي؟</div>
+      <button class="btnOpt" onclick="c2Final('wrong')">أ) التلوث الكيميائي يزيد خصوبة التربة</button>
+      <button class="btnOpt" onclick="c2Final('correct')">ب) الضباب الدخاني والمطر الحمضي من أخطر مشاكل تلوث الهواء، ويُقاس بمقياس pH</button>
+      <button class="btnOpt" onclick="c2Final('wrong')">ج) الوقود الأحفوري لا علاقة له بتلوث الهواء</button>
+    </div>
+  </div></div>`);
+}
+window.c2Final=function(v){
+  if(v==='correct'){
+    playSound('success');C2.score+=10;
+    render(`<div class="page center fadeUp"><div style="font-size:60px;margin:30px 0">🥇</div><div style="font-size:22px;font-weight:900;color:var(--purple);margin-bottom:8px">خبير التحليل الكيميائي</div><div class="stars3">${[1,2,3].map(()=>'<span class="star on">★</span>').join('')}</div><div style="margin:16px 0;color:var(--sub);font-size:15px">أتممت جميع مهام القضية الثانية! +50 نقطة 🎉</div></div>`);
+    caseComplete(50,'خبير التحليل الكيميائي');
+  }else{playSound('error');showNotif('❌ راجع ملاحظات التحقيق','error');}
+};
+
+/* =================== CASE 3: درع الأرض (5 مهام) =================== */
+const C3={step:0,pool:[],assembled:[]};
+function renderCase3(){C3.step=0;C3.pool=['و','ز','ن','و','الأ'].sort(()=>Math.random()-.5);C3.assembled=[];showC3Step();}
+function c3StepBar(){const labels=['🔤 الشفرة','🗂️ الغازات','⚠️ الثقب','🌡️ الاحتباس','🔭 الاستنتاج'];return `<div class="stepBar">${labels.map((l,i)=>`<div class="stepDot ${i<C3.step?'done':i===C3.step?'active':'pending'}" title="${l}">${i<C3.step?'✓':i+1}</div>`).join('')}<div style="flex:1;display:flex;align-items:center"><div class="progBar" style="flex:1"><div class="progFill" style="width:${(C3.step/5)*100}%"></div></div></div></div>`;}
+function showC3Step(){if(C3.step===0)showC3Puzzle();else if(C3.step===1)showC3Gases();else if(C3.step===2)showC3Hole();else if(C3.step===3)showC3Warming();else if(C3.step===4)showC3Final();}
+
+function showC3Puzzle(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--teal)">◈ القضية الثالثة ◈</div>
+    <div class="caseTitle">درع الأرض المخروق</div>
+    ${c3StepBar()}
+    <div class="panelH" style="font-size:16px">🔤 المهمة 1: فك الشفرة</div>
+  </div>
+  <div class="panel">
+    <p style="color:var(--sub);font-size:14px;margin-bottom:16px">انقر على الأحرف لتكوين اسم الطبقة الواقية للأرض من الأشعة فوق البنفسجية</p>
+    <div class="center" style="margin-bottom:18px"><div style="font-size:68px;animation:float 3s ease-in-out infinite">🌍</div></div>
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:18px">
+      ${C3.pool.map((l,i)=>`<div onclick="c3Letter(${i})" style="background:linear-gradient(135deg,var(--teal),var(--blue));color:#fff;border-radius:12px;min-width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px rgba(0,212,170,.3);padding:0 8px">${l}</div>`).join('')}
+    </div>
+    <div style="display:flex;justify-content:center;gap:8px;min-height:48px;flex-wrap:wrap;background:rgba(255,255,255,.05);border-radius:12px;padding:8px;border:1px dashed rgba(0,212,170,.3)">
+      ${C3.assembled.map(l=>`<div style="background:rgba(0,212,170,.2);border:1px solid var(--teal);border-radius:8px;min-width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;color:var(--teal);padding:0 6px">${l}</div>`).join('')}
+      ${C3.assembled.length===0?'<span style="color:rgba(255,255,255,.2);line-height:38px;font-size:13px">انقر على الأحرف لتركيب الكلمة</span>':''}
+    </div>
+    <div class="center" style="margin-top:10px;color:var(--sub);font-size:12px">الطبقة الواقية للأرض من الأشعة فوق البنفسجية الضارة</div>
+  </div></div>`);
+}
+window.c3Letter=function(i){const l=C3.pool[i];C3.pool.splice(i,1);C3.assembled.push(l);if(C3.assembled.length===5){playSound('clue');addEvidence('🌐','طبقة الأوزون');showNotif('✅ ممتاز! طبقة الأوزون هي الدرع الواقي','success');setTimeout(()=>{C3.step=1;showC3Step();},1200);}else showC3Puzzle();};
+
+// مهمة 2: تصنيف الغازات
+let c3GasSel=null;
+const C3gas={green:[],gray:[]};
+function showC3Gases(){
+  C3gas.green=[];C3gas.gray=[];c3GasSel=null;
+  const gases=[{id:'co2',label:'CO₂',warm:true},{id:'o2',label:'O₂',warm:false},{id:'n2',label:'N₂',warm:false},{id:'h2',label:'H₂',warm:false},{id:'ch4',label:'CH₄',warm:true}];
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--teal)">◈ القضية الثالثة ◈</div>
+    <div class="caseTitle">درع الأرض المخروق</div>
+    ${c3StepBar()}
+    <div class="panelH" style="font-size:16px">🗂️ المهمة 2: تصنيف الغازات الدفيئة</div>
+  </div>
+  <div class="panel">
+    <div style="background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.2);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px;color:var(--sub)">
+      💡 الغازات الدفيئة: تحجز الحرارة وتسبب الاحتباس الحراري. أهمها: CO₂، CH₄ (الميثان)
+    </div>
+    <p style="color:var(--sub);font-size:14px;margin-bottom:14px">انقر على غاز ثم على الصندوق المناسب (6 غازات):</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px" id="gasPool">
+      ${gases.map(g=>`<div class="sortItem" id="gas_${g.id}" onclick="c3GasClick('${g.id}','${g.warm}','#8fa8c8','${g.label}')" style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.25);color:#e8f4fd;font-weight:900;font-size:16px">${g.label}</div>`).join('')}
+    </div>
+    <div class="grid2">
+      <div class="sortBin" id="binWarm" style="border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.04)" onclick="c3GasDrop('warm')">
+        <div style="color:var(--text);font-weight:800;font-size:13px;margin-bottom:8px">🌡️ غازات دفيئة (تسبب الاحتباس)</div>
+        <div id="warmBin" style="display:flex;gap:5px;flex-wrap:wrap"><span style="color:rgba(255,255,255,.2);font-size:12px">انقر هنا</span></div>
+      </div>
+      <div class="sortBin" id="binCool" style="border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.04)" onclick="c3GasDrop('cool')">
+        <div style="color:var(--text);font-weight:800;font-size:13px;margin-bottom:8px">✅ غازات غير دفيئة</div>
+        <div id="coolBin" style="display:flex;gap:5px;flex-wrap:wrap"><span style="color:rgba(255,255,255,.2);font-size:12px">انقر هنا</span></div>
+      </div>
+    </div>
+    <div class="center" style="margin-top:10px;color:var(--sub);font-size:12px" id="gasProgress">0/5 غازات تم تصنيفها</div>
+  </div></div>`);
+}
+const c3GasDone=[];
+window.c3GasClick=function(id,warm,color,label){c3GasSel={id,warm:warm==='true',color,label};document.querySelectorAll('.sortItem').forEach(el=>el.style.transform='scale(1)');const el=document.getElementById('gas_'+id);if(el)el.style.transform='scale(1.1)';showNotif(`اخترت: ${label} — انقر على الصندوق المناسب`,'info');};
+window.c3GasDrop=function(bin){
+  if(!c3GasSel)return;
+  const {id,warm,color,label}=c3GasSel;
+  if(c3GasDone.includes(id))return;
+  if((bin==='warm'&&warm)||(bin==='cool'&&!warm)){
+    playSound('clue');c3GasDone.push(id);
+    if(warm){C3gas.green.push(id);addEvidence('⚗️',`${label}: غاز دفيئة`);}else C3gas.gray.push(id);
+    const binEl=document.getElementById(bin==='warm'?'warmBin':'coolBin');
+    if(binEl){const sp=document.createElement('span');sp.className='tag';sp.style.background='rgba(255,255,255,0.12)';sp.style.border='1px solid rgba(255,255,255,0.3)';sp.style.color='#e8f4fd';sp.textContent=label;binEl.innerHTML='';binEl.appendChild(sp);[...c3GasDone].forEach(did=>{if(did!==id){const gases2=[{id:'co2',label:'CO₂',warm:true},{id:'o2',label:'O₂',warm:false},{id:'n2',label:'N₂',warm:false},{id:'h2',label:'H₂',warm:false},{id:'ch4',label:'CH₄',warm:true}];const g2=gases2.find(x=>x.id===did);if(g2){const b=g2.warm?'warm':'cool';const binEl2=document.getElementById(b==='warm'?'warmBin':'coolBin');if(binEl2){const sp2=document.createElement('span');sp2.className='tag';sp2.style.background=`${g2.color}22`;sp2.style.border=`1px solid ${g2.color}`;sp2.style.color=g2.color;sp2.textContent=g2.label;binEl2.appendChild(sp2);}}}});}
+    const gelEl=document.getElementById('gas_'+id);if(gelEl)gelEl.style.opacity='0.3';
+    c3GasSel=null;
+    const prog=document.getElementById('gasProgress');if(prog)prog.textContent=`${c3GasDone.length}/5 غازات تم تصنيفها`;
+    if(c3GasDone.length===5){setTimeout(()=>{C3.step=2;showC3Step();},800);}
+  }else{playSound('error');showNotif('❌ هذا الغاز في الصندوق الخطأ','error');}
+};
+
+// مهمة 3: ثقب الأوزون
+function showC3Hole(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--teal)">◈ القضية الثالثة ◈</div>
+    <div class="caseTitle">درع الأرض المخروق</div>
+    ${c3StepBar()}
+    <div class="panelH" style="font-size:16px">⚠️ المهمة 3: قضية ثقب الأوزون</div>
+  </div>
+  <div class="panel">
+    <div style="background:rgba(0,212,170,.08);border-radius:12px;padding:14px;margin-bottom:16px;font-size:13px;color:var(--sub)">
+      🌍 توجد طبقة الأوزون على ارتفاع <strong style="color:var(--teal)">25-50</strong> كلم فوق سطح الأرض<br/>
+      ⚠️ ثقب الأوزون: انخفاض مستوى سُمك طبقة الأوزون فوق القطبين خلال موسم الربيع
+    </div>
+    <div style="margin-bottom:16px">
+      <div style="font-weight:700;margin-bottom:10px">س1: ما أهمية طبقة الأوزون؟</div>
+      <button class="btnOpt" onclick="c3H1('correct')">أ) تمتص الأشعة فوق البنفسجية الضارة القادمة من الشمس وتحمي الكائنات الحية</button>
+      <button class="btnOpt" onclick="c3H1('wrong')">ب) تحتجز الحرارة وتدفئ الأرض</button>
+      <button class="btnOpt" onclick="c3H1('wrong')">ج) تنتج الأكسجين اللازم للتنفس</button>
+    </div>
+  </div></div>`);
+}
+window.c3H1=function(v){
+  if(v==='correct'){playSound('success');addEvidence('🛡️','أهمية طبقة الأوزون');showNotif('✅ صحيح!','success');
+    setTimeout(()=>{
+      render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px"><div class="caseLabel" style="color:var(--teal)">◈ القضية الثالثة ◈</div><div class="caseTitle">درع الأرض المخروق</div>${c3StepBar()}<div class="panelH" style="font-size:16px">⚠️ المهمة 3: سبب ثقب الأوزون</div></div>
+      <div class="panel">
+        <div style="font-weight:700;margin-bottom:10px">س2: ما سبب حدوث ثقب الأوزون؟</div>
+        <button class="btnOpt" onclick="c3H2('wrong')">أ) ارتفاع درجات الحرارة فقط</button>
+        <button class="btnOpt" onclick="c3H2('correct')">ب) الكلوروفلوروكربونات (CFC) الموجودة في مكيفات الهواء والثلاجات</button>
+        <button class="btnOpt" onclick="c3H2('wrong')">ج) زيادة الأكسجين في الغلاف الجوي</button>
+        <div style="margin-top:14px">
+          <div style="font-weight:700;margin-bottom:10px">س3: يتكون جزيء الأوزون من كم ذرة أكسجين؟</div>
+          <button class="btnOpt" onclick="c3H3('wrong')">أ) ذرتان</button>
+          <button class="btnOpt" onclick="c3H3('correct')">ب) ثلاث ذرات</button>
+          <button class="btnOpt" onclick="c3H3('wrong')">ج) أربع ذرات</button>
+        </div>
+      </div></div>`);
+    },1000);
+  }else{playSound('error');showNotif('❌ راجع ورقة العمل 22: أهمية طبقة الأوزون','error');}
+};
+window.c3H2=function(v){if(v==='correct'){playSound('clue');showNotif('✅ صح! الـ CFC من المكيفات والثلاجات','success');}else{playSound('error');showNotif('❌ راجع ورقة العمل 22','error');}};
+window.c3H3=function(v){if(v==='correct'){playSound('success');C3.step=3;setTimeout(showC3Step,900);}else{playSound('error');showNotif('❌ الأوزون (O₃) يتكون من 3 ذرات أكسجين','error');}};
+
+// مهمة 4: الاحتباس الحراري
+function showC3Warming(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--teal)">◈ القضية الثالثة ◈</div>
+    <div class="caseTitle">درع الأرض المخروق</div>
+    ${c3StepBar()}
+    <div class="panelH" style="font-size:16px">🌡️ المهمة 4: تأثيرات الاحتباس الحراري</div>
+  </div>
+  <div class="panel">
+    <p style="color:var(--sub);font-size:14px;margin-bottom:16px">من ورقة العمل 22 — اختر جميع تأثيرات الاحتباس الحراري الصحيحة:</p>
+    <div id="warmingOpts" style="display:grid;gap:8px">
+      ${[{v:true,l:'🌊 ارتفاع مستوى سطح البحر بسبب انصهار الجليد'},{v:true,l:'🌾 تغير نمط هطول الأمطار ويؤثر على المحاصيل'},{v:true,l:'🌡️ تزداد موجات الحر والجفاف'},{v:true,l:'🦠 انتشار الأوبئة والأمراض في مناطق جديدة'},{v:false,l:'🌧️ يزيد تساقط الثلوج في كل المناطق'},{v:false,l:'🌿 يزيد خصوبة التربة الزراعية بشكل عام'}].map((o,i)=>`<button class="btnOpt" id="wo${i}" onclick="c3WarmingClick(${i},${o.v},this)">${o.l}</button>`).join('')}
+    </div>
+    <div class="center" style="margin-top:14px"><button class="btn btnPrimary" style="font-size:15px" onclick="c3WarmingDone()">المتابعة ←</button></div>
+  </div></div>`);
+}
+window.c3WarmingClick=function(i,ok,el){if(ok){playSound('clue');el.style.background='rgba(0,212,170,.2)';el.style.borderColor='var(--teal)';el.disabled=true;}else{playSound('error');el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),500);}};
+window.c3WarmingDone=function(){C3.step=4;showC3Step();};
+
+// مهمة 5: الاستنتاج النهائي
+function showC3Final(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--teal)">◈ القضية الثالثة ◈</div>
+    <div class="caseTitle">درع الأرض المخروق</div>
+    ${c3StepBar()}
+    <div class="panelH" style="font-size:16px">🔭 المهمة 5: الاستنتاج النهائي</div>
+  </div>
+  <div class="panel">
+    <div style="background:linear-gradient(135deg,rgba(0,212,170,.12),rgba(0,212,170,.04));border:1px solid rgba(0,212,170,.3);border-radius:14px;padding:18px;margin-bottom:18px">
+      <div style="font-weight:800;color:var(--teal);margin-bottom:12px">📋 ملخص الأدلة</div>
+      <div style="display:grid;gap:8px">
+        ${['🌐 طبقة الأوزون: الدرع الواقي من الأشعة فوق البنفسجية','🌡️ CO₂ و CH₄: غازات دفيئة تسبب الاحتباس الحراري','⚠️ ثقب الأوزون: بسبب غازات الـ CFC','🌊 الاحتباس الحراري: يرفع مستوى البحار ويغير المناخ'].map(s=>`<div style="background:rgba(0,212,170,.08);border-radius:8px;padding:8px 12px;font-size:13px">${s}</div>`).join('')}
+      </div>
+    </div>
+    <button class="btn btnPrimary" style="width:100%;font-size:16px" onclick="c3Confirm()">✅ تأكيد الاستنتاج وإغلاق القضية</button>
+  </div></div>`);
+}
+window.c3Confirm=function(){playSound('success');render(`<div class="page center fadeUp"><div style="font-size:60px;margin:30px 0">🛡️</div><div style="font-size:22px;font-weight:900;color:var(--teal);margin-bottom:8px">حارس الغلاف الجوي</div><div class="stars3">${[1,2,3].map(()=>'<span class="star on">★</span>').join('')}</div><div style="margin:16px 0;color:var(--sub);font-size:15px">أتممت جميع مهام القضية الثالثة! +50 نقطة 🎉</div></div>`);caseComplete(50,'حارس الغلاف الجوي');};
+
+/* =================== CASE 4: إنقاذ المدينة (5 مهام) =================== */
+const C4={step:0,placed:[],health:0};
+function renderCase4(){C4.step=0;C4.placed=[];C4.health=0;showC4Step();}
+function c4StepBar(){const labels=['🗺️ مهمة الإنقاذ','♻️ التدوير','🔄 الاستخدام','💡 الترشيد','🌿 النهاية'];return `<div class="stepBar">${labels.map((l,i)=>`<div class="stepDot ${i<C4.step?'done':i===C4.step?'active':'pending'}" title="${l}">${i<C4.step?'✓':i+1}</div>`).join('')}<div style="flex:1;display:flex;align-items:center"><div class="progBar" style="flex:1"><div class="progFill" style="width:${(C4.step/5)*100}%"></div></div></div></div>`;}
+function showC4Step(){if(C4.step===0)showC4Intro();else if(C4.step===1)showC4Recycle();else if(C4.step===2)showC4Reuse();else if(C4.step===3)showC4Conserve();else if(C4.step===4)showC4Victory();}
+
+function showC4Intro(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--gold)">◈ القضية الرابعة ◈</div>
+    <div class="caseTitle">عملية إنقاذ مدينة النقاء</div>
+    ${c4StepBar()}
+    <div class="panelH" style="font-size:16px">🗺️ المهمة 1: خريطة طرق حماية الموارد</div>
+  </div>
+  <div class="panel">
+    <div style="background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);border-radius:12px;padding:14px;margin-bottom:16px">
+      <div style="font-weight:800;color:var(--gold);margin-bottom:8px">📖 من ورقة العمل 24</div>
+      <div style="font-size:13px;color:var(--sub)">طرق حماية الموارد الطبيعية الثلاث: الترشيد ← إعادة الاستخدام ← إعادة التدوير</div>
+    </div>
+    <p style="color:var(--sub);font-size:14px;margin-bottom:16px">طابق كل طريقة بتعريفها الصحيح:</p>
+    ${[{term:'الترشيد',correct:'تقليل استخدام الموارد الطبيعية',choices:['تقليل استخدام الموارد الطبيعية','إعادة تصنيع المواد','استخدام المواد مرة أخرى']},{term:'إعادة الاستخدام',correct:'استخدام المواد مرة أخرى دون إجراء أي عمليات معالجة',choices:['تحويل المواد إلى طاقة','استخدام المواد مرة أخرى دون إجراء أي عمليات معالجة','تقليل الشراء']},{term:'إعادة التدوير',correct:'إعادة معالجة وتصنيع الأشياء أو الموارد الطبيعية',choices:['رمي النفايات','إعادة معالجة وتصنيع الأشياء أو الموارد الطبيعية','تقليل الاستهلاك']}].map((q,qi)=>`
+    <div style="margin-bottom:16px">
+      <div style="font-weight:700;margin-bottom:8px;color:var(--teal)">${q.term}:</div>
+      ${q.choices.map((c,ci)=>`<button class="btnOpt" onclick="c4Match(${qi},'${c.replace(/'/g,"\\'")}','${q.correct.replace(/'/g,"\\'")}',this)">${c}</button>`).join('')}
+    </div>`).join('')}
+    <div class="center"><button class="btn btnPrimary" onclick="c4IntroDone()" style="font-size:15px">المتابعة ←</button></div>
+  </div></div>`);
+}
+window.c4MatchData=[
+  {term:'الترشيد',correct:0},
+  {term:'إعادة الاستخدام',correct:1},
+  {term:'إعادة التدوير',correct:1}
+];
+window.c4MatchIdx=function(qi,ci){
+  const d=c4MatchData[qi],el=document.querySelectorAll('#c4introPanel .btnOpt')[qi*3+ci];
+  if(!d)return;
+  const btns=document.querySelectorAll('[data-qi="'+qi+'"]');
+  if(ci===d.correct){playSound('clue');if(el){el.style.background='rgba(0,212,170,.2)';el.style.borderColor='var(--teal)';el.disabled=true;}addEvidence('✅','فهم: '+d.term);}
+  else{playSound('error');if(el){el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),500);}}
+};
+window.c4Match=function(qi,chosen,correct,el){if(chosen===correct){playSound('clue');el.style.background='rgba(0,212,170,.2)';el.style.borderColor='var(--teal)';el.disabled=true;addEvidence('✅',`فهم: ${correct.substring(0,25)}...`);}else{playSound('error');el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),500);}};
+window.c4IntroDone=function(){C4.step=1;showC4Step();};
+
+let c4RecycleSel=null;
+function showC4Recycle(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--gold)">◈ القضية الرابعة ◈</div>
+    <div class="caseTitle">عملية إنقاذ مدينة النقاء</div>
+    ${c4StepBar()}
+    <div class="panelH" style="font-size:16px">♻️ المهمة 2: إعادة التدوير</div>
+  </div>
+  <div class="panel">
+    <div style="background:rgba(0,184,148,.08);border:1px solid rgba(0,184,148,.3);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px;color:var(--sub)">
+      ♻️ إعادة التدوير: شكل من أشكال إعادة الاستخدام يحتاج إلى معالجة. <strong style="color:#fff">يتغير شكل المادة</strong>
+    </div>
+    <p style="color:var(--sub);font-size:14px;margin-bottom:14px">انقر على المواد التي يمكن تدويرها (4 على الأقل):</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+      ${[{id:'paper',l:'📄 الورق',ok:true},{id:'glass',l:'🪟 الزجاج',ok:true},{id:'metal',l:'🔩 المعادن',ok:true},{id:'plastic',l:'🧴 البلاستيك',ok:true},{id:'organic',l:'🍂 المواد العضوية',ok:true},{id:'food',l:'🍎 بقايا الطعام',ok:false},{id:'toxic',l:'☢️ النفايات المشعة',ok:false}].map(item=>`<div class="sortItem" id="rc_${item.id}" onclick="c4RecycleClick('${item.id}',${item.ok},'${item.l}',this)">${item.l}</div>`).join('')}
+    </div>
+    <div style="background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px">
+      <div style="color:var(--gold);font-weight:700;margin-bottom:6px">💡 من ورقة العمل 24:</div>
+      <div style="color:var(--sub)">يعتبر البلاستيك من أكثر المواد صعوبةً في التدوير لأنه يتحلل ببطء شديد في البيئة</div>
+    </div>
+    <div style="font-weight:700;margin-bottom:10px">س: لماذا لا تُدفن النفايات الخطرة مع القمامة؟</div>
+    <button class="btnOpt" onclick="c4RecycleQ('correct')">أ) لأنها تتسرب للتربة والمياه الجوفية وتسبب تلوثاً خطيراً</button>
+    <button class="btnOpt" onclick="c4RecycleQ('wrong')">ب) لأنها تشغل مساحة كبيرة في المكب</button>
+    <button class="btnOpt" onclick="c4RecycleQ('wrong')">ج) لأن رائحتها سيئة فقط</button>
+  </div></div>`);
+}
+const c4RecycleDone=[];
+window.c4RecycleClick=function(id,ok,label,el){
+  if(c4RecycleDone.includes(id))return;
+  if(ok){playSound('clue');c4RecycleDone.push(id);el.style.background='rgba(0,184,148,.2)';el.style.borderColor='#00b894';el.disabled=true;addEvidence('♻️',`تدوير: ${label}`);}
+  else{playSound('error');el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),500);showNotif('❌ هذه المادة لا يمكن تدويرها بهذه الطريقة','error');}
+};
+window.c4RecycleQ=function(v){if(v==='correct'){playSound('success');addEvidence('⚠️','النفايات الخطرة: تدفن بشكل منفصل');showNotif('✅ صح! النفايات الخطرة تُدفن منفصلة لمنع تلوث التربة والمياه','success');setTimeout(()=>{C4.step=2;showC4Step();},1200);}else{playSound('error');showNotif('❌ راجع ورقة العمل 23','error');}};
+
+let c4ReuseSel=null;
+function showC4Reuse(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--gold)">◈ القضية الرابعة ◈</div>
+    <div class="caseTitle">عملية إنقاذ مدينة النقاء</div>
+    ${c4StepBar()}
+    <div class="panelH" style="font-size:16px">🔄 المهمة 3: إعادة الاستخدام</div>
+  </div>
+  <div class="panel">
+    <div style="background:rgba(9,132,227,.08);border:1px solid rgba(9,132,227,.3);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13px;color:var(--sub)">
+      🔄 إعادة الاستخدام: استخدام المواد مرة أخرى <strong style="color:#fff">دون إجراء معالجة</strong>. <strong style="color:#fff">لا يتغير شكل المادة</strong>
+    </div>
+    <p style="color:var(--sub);font-size:14px;margin-bottom:14px">انقر على كل مثال صحيح لإعادة الاستخدام:</p>
+    <div style="display:grid;gap:8px">
+      ${[{v:true,l:'👕 التبرع بالملابس الزائدة ليستخدمها غيرك'},{v:true,l:'🫙 استخدام الأكياس القماشية بدل البلاستيكية'},{v:true,l:'📦 استخدام الصناديق مرة أخرى للتخزين'},{v:false,l:'🏭 إرسال الزجاج لمصنع الصهر وإعادة التشكيل'},{v:false,l:'📄 طحن الورق وتصنيعه مجدداً'}].map((o,i)=>`<button class="btnOpt" onclick="c4ReuseClick(${o.v},this)">${o.l}</button>`).join('')}
+    </div>
+    <div class="center" style="margin-top:14px"><button class="btn btnPrimary" style="font-size:15px" onclick="c4ReuseDone()">المتابعة ←</button></div>
+  </div></div>`);
+}
+window.c4ReuseClick=function(ok,el){if(ok){playSound('clue');el.style.background='rgba(9,132,227,.2)';el.style.borderColor='var(--blue)';el.disabled=true;}else{playSound('error');el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),500);showNotif('❌ هذا مثال لإعادة التدوير وليس الاستخدام','error');}};
+window.c4ReuseDone=function(){C4.step=3;showC4Step();};
+
+let c4ConserveSel=null;
+function showC4Conserve(){
+  const tools=[{id:'recycle',icon:'♻️',label:'إعادة التدوير',color:'#00b894'},{id:'reuse',icon:'🔄',label:'إعادة الاستخدام',color:'#0984e3'},{id:'conserve',icon:'💡',label:'الترشيد',color:'#f0c040'}];
+  const zones=[{id:'waste',icon:'🗑️',label:'مركز النفايات',tool:'recycle',color:'#00b894'},{id:'workshop',icon:'🔧',label:'ورشة الإصلاح',tool:'reuse',color:'#0984e3'},{id:'buildings',icon:'🏘️',label:'المنازل والمباني',tool:'conserve',color:'#f0c040'}];
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--gold)">◈ القضية الرابعة ◈</div>
+    <div class="caseTitle">عملية إنقاذ مدينة النقاء</div>
+    ${c4StepBar()}
+    <div class="panelH" style="font-size:16px">💡 المهمة 4: ضع كل حل في مكانه</div>
+  </div>
+  <!-- City Scene -->
+  <div style="position:relative;background:linear-gradient(180deg,#2c2c2c,#3d3d3d 50%,#1a1a1a);border-radius:20px;overflow:hidden;height:160px;margin-bottom:16px;border:2px solid rgba(255,255,255,.1)">
+    ${Array.from({length:7},(_,i)=>`<div style="position:absolute;bottom:0;left:${i*14.5}%;width:${34+Math.random()*38}px;height:${50+Math.random()*80}px;background:linear-gradient(to top,#1a1a2e,#16213e);border-radius:4px 4px 0 0;border:1px solid rgba(255,255,255,.07)"></div>`).join('')}
+    ${[15,40,65,85].map((l,i)=>`<div style="position:absolute;bottom:14px;left:${l}%;font-size:16px;opacity:.5;animation:float ${2+i}s ease-in-out infinite">💨</div>`).join('')}
+    <div style="position:absolute;top:8px;right:10px;background:rgba(0,0,0,.7);border-radius:20px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--teal)">صحة المدينة: ${Math.round(C4.health)}%</div>
+  </div>
+  <div class="progBar" style="margin-bottom:16px"><div class="progFill" style="width:${C4.health}%"></div></div>
+  <div class="panel">
+    <p style="color:var(--sub);font-size:14px;margin-bottom:14px">انقر على أداة ثم على موقعها الصحيح لإنقاذ المدينة:</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px">
+      ${tools.map(t=>{const used=C4.placed.some(p=>zones.find(z=>z.id===p)?.tool===t.id);return `<div onclick="${!used?`c4ConserveSelect('${t.id}')`:''}" id="tool4_${t.id}" style="background:${t.color}22;border:2px solid ${t.color};border-radius:14px;padding:14px 18px;text-align:center;cursor:${used?'default':'pointer'};min-width:100px;opacity:${used?.4:1};transition:all .3s"><div style="font-size:32px;margin-bottom:5px">${t.icon}</div><div style="font-size:13px;font-weight:700;color:${t.color}">${t.label}</div></div>`;}).join('')}
+    </div>
+    <div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+      ${zones.map(z=>{const isDone=C4.placed.includes(z.id);return `<div id="zone4_${z.id}" onclick="${!isDone?`c4ConserveDrop('${z.id}')`:''}" style="background:${z.color}${isDone?'33':'11'};border:2px dashed ${z.color};border-radius:16px;padding:14px;text-align:center;min-height:85px;cursor:${isDone?'default':'pointer'};transition:all .5s"><div style="font-size:27px;margin-bottom:5px">${isDone?'✅':z.icon}</div><div style="font-weight:700;color:${z.color};font-size:13px">${z.label}</div>${isDone?'<div style="color:#fff;font-size:11px;margin-top:4px">✓ تم!</div>':''}</div>`;}).join('')}
+    </div>
+  </div></div>`);
+}
+let c4ConserveSel2=null;
+window.c4ConserveSelect=function(id){
+  c4ConserveSel2=id;
+  const tools=[{id:'recycle',icon:'♻️',label:'إعادة التدوير'},{id:'reuse',icon:'🔄',label:'إعادة الاستخدام'},{id:'conserve',icon:'💡',label:'الترشيد'}];
+  const t=tools.find(x=>x.id===id);
+  document.querySelectorAll('[id^="tool4_"]').forEach(el=>el.style.transform='scale(1)');
+  const el=document.getElementById('tool4_'+id);if(el)el.style.transform='scale(1.1)';
+  showNotif(`اخترت: ${t?.icon} ${t?.label} — انقر على الموقع الصحيح`,'info');
+};
+window.c4ConserveDrop=function(zoneId){
+  if(!c4ConserveSel2){showNotif('⚠️ اختر أداة أولاً','error');return;}
+  const zones=[{id:'waste',tool:'recycle'},{id:'workshop',tool:'reuse'},{id:'buildings',tool:'conserve'}];
+  const tools=[{id:'recycle',icon:'♻️',label:'إعادة التدوير'},{id:'reuse',icon:'🔄',label:'إعادة الاستخدام'},{id:'conserve',icon:'💡',label:'الترشيد'}];
+  const zone=zones.find(z=>z.id===zoneId);if(!zone||C4.placed.includes(zoneId))return;
+  if(zone.tool===c4ConserveSel2){
+    playSound('success');C4.placed.push(zoneId);
+    const t=tools.find(x=>x.id===c4ConserveSel2);if(t)addEvidence(t.icon,t.label+' في موقعه الصحيح');
+    C4.health=(C4.placed.length/3)*100;showNotif('✅ إجراء صحيح! المدينة تتعافى...','success');
+    c4ConserveSel2=null;
+    if(C4.placed.length===3){setTimeout(()=>{C4.step=4;showC4Step();},800);}else showC4Conserve();
+  }else{playSound('error');c4ConserveSel2=null;showNotif('❌ هذا الحل لا ينتمي لهذا المكان','error');}
+};
+
+function showC4Victory(){
+  render(`<div class="page"><div class="center fadeUp" style="margin-bottom:16px">
+    <div class="caseLabel" style="color:var(--gold)">◈ القضية الرابعة ◈</div>
+    <div class="caseTitle">عملية إنقاذ مدينة النقاء</div>
+    ${c4StepBar()}
+    <div class="panelH" style="font-size:16px">🌿 مدينة النقاء تعافت!</div>
+  </div>
+  <div style="position:relative;background:linear-gradient(180deg,#87CEEB,#98FB98 60%,#228B22);border-radius:20px;overflow:hidden;height:160px;margin-bottom:16px;border:2px solid rgba(0,212,170,.4)">
+    ${Array.from({length:7},(_,i)=>`<div style="position:absolute;bottom:0;left:${i*14.5}%;width:${34+Math.random()*38}px;height:${50+Math.random()*80}px;background:linear-gradient(to top,#2d5a27,#4a8c3f);border-radius:4px 4px 0 0"><div style="font-size:9px;position:absolute;top:3px;right:2px;animation:float 2s ease-in-out infinite">🌳</div></div>`).join('')}
+    ${[20,42,62,80].map((l,i)=>`<div style="position:absolute;bottom:25px;left:${l}%;font-size:14px;animation:float ${1.5+i*.3}s ease-in-out infinite">${['🌸','🦋','🐦','🌺'][i]}</div>`).join('')}
+  </div>
+  <div class="panel" style="background:linear-gradient(135deg,rgba(0,212,170,.15),rgba(0,212,170,.05));border:2px solid var(--teal)">
+    <div style="font-weight:800;color:var(--teal);margin-bottom:12px">✅ الاستنتاج النهائي من ورقة العمل 24:</div>
+    ${['1️⃣ الترشيد: تقليل الاستهلاك في المنازل والمباني (شكل المادة لا يتغير)','2️⃣ إعادة الاستخدام: استخدام المواد بدون معالجة (كالتبرع بالملابس)','3️⃣ إعادة التدوير: معالجة وإعادة تصنيع المواد (كتحويل الورق والمعادن)'].map(s=>`<div style="background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.2);border-radius:10px;padding:9px 14px;font-size:14px;margin-bottom:8px">${s}</div>`).join('')}
+    <button class="btn btnGold" style="width:100%;font-size:17px;margin-top:16px" onclick="c4Finish()">🎉 إتمام المهمة وإغلاق جميع القضايا!</button>
+  </div></div>`);
+}
+window.c4Finish=function(){playSound('victory');render(`<div class="page center fadeUp"><div style="font-size:60px;margin:30px 0">🌟</div><div style="font-size:22px;font-weight:900;color:var(--gold);margin-bottom:8px">بطل حماية البيئة</div><div class="stars3">${[1,2,3].map(()=>'<span class="star on">★</span>').join('')}</div><div style="margin:16px 0;color:var(--sub);font-size:15px">أتممت جميع مهام القضية الرابعة! +50 نقطة 🎉</div></div>`);caseComplete(50,'بطل حماية البيئة');};
+
+/* =================== VICTORY =================== */
+function renderVictory(){
+  playSound('victory');setTimeout(launchConfetti,500);
+  const badges=[{icon:'🏅',name:'محقق الموارد البيئية'},{icon:'🥇',name:'خبير التحليل الكيميائي'},{icon:'🛡️',name:'حارس الغلاف الجوي'},{icon:'🌟',name:'بطل حماية البيئة'}];
+  render(`<div style="min-height:100vh;padding:40px 18px;text-align:center;background:radial-gradient(ellipse at top,#0d2b1a,var(--dark) 60%);position:relative;overflow:hidden">
+    <div style="position:relative;z-index:2">
+      <div class="fadeUp" style="margin-bottom:26px">
+        <div style="font-size:74px;margin-bottom:14px;animation:float 3s ease-in-out infinite">🏆</div>
+        <div style="font-size:12px;letter-spacing:4px;color:var(--teal);font-weight:700;margin-bottom:10px">إدارة حماية البيئة</div>
+        <h1 style="font-size:clamp(20px,5vw,40px);font-weight:900;background:linear-gradient(135deg,var(--gold),#ff9500,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent">تمت المهمة بنجاح!</h1>
+      </div>
+      <div class="fadeUp" style="max-width:520px;margin:0 auto 24px;background:linear-gradient(135deg,rgba(0,212,170,.1),rgba(9,132,227,.1));border:2px solid rgba(0,212,170,.4);border-radius:22px;padding:26px">
+        <p style="font-size:16px;line-height:2;color:var(--text)">أيها المحقق المتميز</p>
+        <p style="font-size:clamp(20px,5vw,30px);font-weight:900;color:var(--gold);margin:10px 0">${S.name}</p>
+        <p style="font-size:15px;line-height:1.9;color:var(--text);margin-bottom:14px">لقد أثبتّ جدارتك في حماية البيئة وإنقاذ مدينة النقاء. وبفضل تحقيقاتك أُغلقت جميع القضايا البيئية الأربع.</p>
+        <div style="background:linear-gradient(135deg,var(--gold),#ff9500);border-radius:14px;padding:14px 22px;color:#1a0500;font-weight:900;font-size:clamp(14px,3vw,18px)">
+          🎖️ تمت ترقيتك إلى رتبة:<br/><span style="font-size:clamp(16px,4vw,22px)">المحقق البيئي الخبير</span>
+        </div>
+      </div>
+      <div class="fadeUp" style="max-width:480px;margin:0 auto 22px">
+        <div style="font-weight:800;font-size:17px;margin-bottom:14px">أوسمة المهمة المكتسبة</div>
+        <div class="grid2">
+          ${badges.map((b,i)=>`<div class="badgePop" style="background:linear-gradient(135deg,rgba(255,215,0,.15),rgba(255,215,0,.05));border:1px solid rgba(255,215,0,.4);border-radius:16px;padding:14px;animation-delay:${i*.2}s"><div style="font-size:34px;margin-bottom:5px">${b.icon}</div><div style="font-size:13px;font-weight:700;color:var(--gold)">${b.name}</div></div>`).join('')}
+        </div>
+      </div>
+      <div style="max-width:420px;margin:0 auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;font-size:13px;color:var(--sub)">
+        🎓 إعداد: أ. عمار العوض | علوم الصف الثاني متوسط<br/>
+        📚 الفصل العاشر: موارد البيئة والتلوث وحمايتها<br/>
+        🌿 أوراق العمل: 19 – 20 – 21 – 22 – 23 – 24
+      </div>
+      <button class="btn btnPrimary" style="margin-top:22px;font-size:15px" onclick="restartGame()">🔄 بدء لعبة جديدة</button>
+    </div>
+  </div>`);
+}
+window.restartGame=function(){S.score=0;S.completed=[];S.badges=[];S.evidence=[];S.currentCase=0;S.bagOpen=false;document.getElementById('evCount').textContent='0';document.getElementById('evList').innerHTML='';goTo('intro');};
+
+// ===== INIT =====
+makeStars();
+goTo('intro');
+</script>
+</body>
+</html>
